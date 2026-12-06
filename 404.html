@@ -6,11 +6,6 @@
 <title>Redirecting — Kevin Uy Pilla</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://tngdev9.github.io/kevin-pilla/">
-<script>
-  // Unknown path under the user-site root: send the visitor to the portfolio home.
-  location.replace('/kevin-pilla/' + location.search + location.hash);
-</script>
-<meta http-equiv="refresh" content="0; url=/kevin-pilla/">
 <style>
   html, body { height: 100%; margin: 0; }
   body {
@@ -25,10 +20,27 @@
     a { color: #0b5ed7; }
   }
 </style>
+<script>
+(function () {
+  // This file serves every path under the user-site root that has no file of
+  // its own. Forward the whole path to the project site so that a valid deep
+  // link (e.g. /docs.html) still lands on the right page. A path that is
+  // genuinely missing then 404s inside the project site, which sends the
+  // visitor to the portfolio home page.
+  var BASE = '/kevin-pilla/';
+  var path = location.pathname.replace(/^\/+/, '');
+
+  if (path.indexOf('kevin-pilla/') === 0) {
+    location.replace(BASE + location.search + location.hash);
+    return;
+  }
+  location.replace(BASE + path + location.search + location.hash);
+}());
+</script>
 </head>
 <body>
   <div class="box">
-    <p>That page does not exist. Taking you <a href="/kevin-pilla/">home</a>&hellip;</p>
+    <p>Redirecting to <a href="/kevin-pilla/">the portfolio</a>&hellip;</p>
   </div>
 </body>
 </html>

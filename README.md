@@ -2,13 +2,12 @@
 
 Root GitHub Pages user site for **tngdev9**.
 
-This repository contains no content of its own — it is a redirect shim so the short
-URL works:
+This repository holds no content of its own — it exists so the short URL works.
 
 - `https://tngdev9.github.io/` → `https://tngdev9.github.io/kevin-pilla/`
-
-Both `index.html` and `404.html` forward to the portfolio, preserving any deep path
-(for example `/demo.html` becomes `/kevin-pilla/demo.html`). Unknown paths land on
-the portfolio home page.
+- Deep links are preserved: `https://tngdev9.github.io/docs.html` forwards to
+  `https://tngdev9.github.io/kevin-pilla/docs.html`.
+- A path that genuinely does not exist 404s inside the project site, which
+  sends the visitor to the portfolio home page.
 
 The real site lives in [`tngdev9/kevin-pilla`](https://github.com/tngdev9/kevin-pilla).
